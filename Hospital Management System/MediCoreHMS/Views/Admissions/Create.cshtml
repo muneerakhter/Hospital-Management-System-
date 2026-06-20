@@ -1,0 +1,80 @@
+@model MediCoreHMS.Models.Admission
+
+@{
+    ViewData["Title"] = "New Admission";
+}
+
+<h1>New Admission</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PatientId" class="control-label">Patient</label>
+                <select asp-for="PatientId" class="form-control" asp-items="ViewBag.PatientId">
+                    <option value="">-- Select Patient --</option>
+                </select>
+                <span asp-validation-for="PatientId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DoctorId" class="control-label">Doctor</label>
+                <select asp-for="DoctorId" class="form-control" asp-items="ViewBag.DoctorId">
+                    <option value="">-- Select Doctor --</option>
+                </select>
+                <span asp-validation-for="DoctorId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Ward" class="control-label"></label>
+                <select asp-for="Ward" class="form-control">
+                    <option value="">-- Select Ward --</option>
+                    <option value="General">General (20 beds)</option>
+                    <option value="ICU">ICU (10 beds)</option>
+                    <option value="Maternity">Maternity (10 beds)</option>
+                    <option value="Pediatric">Pediatric (10 beds)</option>
+                </select>
+                <span asp-validation-for="Ward" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="BedNumber" class="control-label"></label>
+                <input asp-for="BedNumber" class="form-control" />
+                <span asp-validation-for="BedNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AdmissionDate" class="control-label"></label>
+                <input asp-for="AdmissionDate" class="form-control" />
+                <span asp-validation-for="AdmissionDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Status" class="control-label"></label>
+                <select asp-for="Status" class="form-control">
+                    <option value="Admitted">Admitted</option>
+                    <option value="PendingDischarge">PendingDischarge</option>
+                    <option value="Discharged">Discharged</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="DiagnosisNotes" class="control-label"></label>
+                <textarea asp-for="DiagnosisNotes" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="DiagnosisNotes" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Admit Patient" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

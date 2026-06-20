@@ -1,0 +1,161 @@
+﻿@model MediCoreHMS.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-1">MediCore City Hospital — Dashboard</h1>
+<p class="text-muted">Patient Flow &amp; Bed Management Overview</p>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-2">
+            <div class="card-body">
+                <h6 class="card-title">Total Patients</h6>
+                <h2>@Model.TotalPatients</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-2">
+            <div class="card-body">
+                <h6 class="card-title">Active Admissions</h6>
+                <h2>@Model.ActiveAdmissions</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-2">
+            <div class="card-body">
+                <h6 class="card-title">Pending Discharges</h6>
+                <h2>@Model.PendingDischarges.Count</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-2">
+            <div class="card-body">
+                <h6 class="card-title">Emergency Today</h6>
+                <h2>@Model.EmergencyPatientsToday</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Ward Occupancy % — Mandatory for GCN 0 -->
+    <div class="col-md-7">
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Ward Occupancy</strong>
+                <span class="badge bg-secondary float-end">GCN 0 Widget</span>
+            </div>
+            <div class="card-body">
+                @foreach (var ward in Model.WardOccupancy)
+                {
+                    string barColor = ward.OccupancyPercent >= 90 ? "bg-danger"
+                        : ward.OccupancyPercent >= 60 ? "bg-warning" : "bg-success";
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <span><strong>@ward.WardName</strong></span>
+                            <span>@ward.OccupiedBeds / @ward.TotalBeds beds (@ward.OccupancyPercent%)</span>
+                        </div>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar @barColor" role="progressbar"
+                                 style="width:@ward.OccupancyPercent%"
+                                 aria-valuenow="@ward.OccupancyPercent" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration-number-driven widget -->
+    <div class="col-md-5">
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Registration-Number-Driven Configuration</strong>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Group Configuration Number (GCN) = 0, derived from team registration numbers.</p>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <td>Expected Seeded Patients (Reg# 68090, last 2 digits)</td>
+                            <td><strong>@Model.ExpectedSeededPatients</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Actual Patients in Database</td>
+                            <td><strong>@Model.TotalPatients</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Expected Seeded Doctors (Reg# 68090, first 2 digits)</td>
+                            <td><strong>@Model.ExpectedSeededDoctors</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Actual Doctors in Database</td>
+                            <td><strong>@Model.TotalDoctors</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Total Admissions Recorded</td>
+                            <td><strong>@Model.TotalAdmissions</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pending Discharges — Mandatory for GCN 0 -->
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>Pending Discharges</strong>
+        <span class="badge bg-secondary float-end">GCN 0 Widget</span>
+    </div>
+    <div class="card-body">
+        @if (Model.PendingDischarges.Any())
+        {
+            <table class="table table-sm table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Ward</th>
+                        <th>Bed</th>
+                        <th>Admission Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.PendingDischarges)
+                    {
+                        <tr>
+                            <td>@a.Patient?.Name</td>
+                            <td>@a.Doctor?.Name</td>
+                            <td>@a.Ward</td>
+                            <td>@a.BedNumber</td>
+                            <td>@a.AdmissionDate.ToShortDateString()</td>
+                            <td>
+                                <a asp-controller="Admissions" asp-action="Details" asp-route-id="@a.AdmissionId" class="btn btn-sm btn-info">View</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No patients are currently pending discharge.</p>
+        }
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-controller="Patients" asp-action="Index" class="btn btn-outline-primary">Manage Patients</a>
+    <a asp-controller="Doctors" asp-action="Index" class="btn btn-outline-primary">Manage Doctors</a>
+    <a asp-controller="Admissions" asp-action="Index" class="btn btn-outline-primary">Manage Admissions</a>
+</div>

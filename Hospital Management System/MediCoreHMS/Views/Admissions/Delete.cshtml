@@ -1,0 +1,28 @@
+@model MediCoreHMS.Models.Admission
+
+@{
+    ViewData["Title"] = "Delete Admission";
+}
+
+<h1>Delete Admission</h1>
+
+<h3 class="text-danger">Are you sure you want to delete this admission record?</h3>
+
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Patient</dt>
+        <dd class="col-sm-9">@Model.Patient?.Name</dd>
+
+        <dt class="col-sm-3">Doctor</dt>
+        <dd class="col-sm-9">@Model.Doctor?.Name</dd>
+
+        <dt class="col-sm-3">Ward / Bed</dt>
+        <dd class="col-sm-9">@Model.Ward / Bed @Model.BedNumber</dd>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="AdmissionId" />
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

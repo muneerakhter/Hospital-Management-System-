@@ -1,0 +1,64 @@
+@model MediCoreHMS.Models.Doctor
+
+@{
+    ViewData["Title"] = "Edit Doctor";
+}
+
+<h1>Edit Doctor</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="DoctorId" />
+
+            <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Specialization" class="control-label"></label>
+                <input asp-for="Specialization" class="form-control" />
+                <span asp-validation-for="Specialization" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AssignedWard" class="control-label"></label>
+                <select asp-for="AssignedWard" class="form-control">
+                    <option value="General">General</option>
+                    <option value="ICU">ICU</option>
+                    <option value="Maternity">Maternity</option>
+                    <option value="Pediatric">Pediatric</option>
+                </select>
+                <span asp-validation-for="AssignedWard" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="AvailabilityStatus" class="control-label"></label>
+                <select asp-for="AvailabilityStatus" class="form-control">
+                    <option value="Available">Available</option>
+                    <option value="Busy">Busy</option>
+                    <option value="OffDuty">OffDuty</option>
+                </select>
+                <span asp-validation-for="AvailabilityStatus" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="ConsultationSchedule" class="control-label"></label>
+                <input asp-for="ConsultationSchedule" class="form-control" />
+                <span asp-validation-for="ConsultationSchedule" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
